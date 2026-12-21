@@ -1,6 +1,6 @@
 # Entorno Docker para Laravel (desarrollo local)
 
-Infraestructura mínima con PHP 8.3-FPM, Nginx (`http://localhost:8080`) y MariaDB 11.
+Infraestructura mínima con PHP 8.3-FPM, Nginx (`http://localhost:8080`) y PostgreSQL 17 con `pgvector`.
 
 ## Arrancar y detener
 
@@ -25,9 +25,9 @@ docker compose exec app sh -c 'composer create-project laravel/laravel /tmp/lara
 Después, ajusta la conexión de base de datos en `.env`:
 
 ```dotenv
-DB_CONNECTION=mariadb
+DB_CONNECTION=pgsql
 DB_HOST=db
-DB_PORT=3306
+DB_PORT=5432
 DB_DATABASE=laravel
 DB_USERNAME=laravel
 DB_PASSWORD=secret

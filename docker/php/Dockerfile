@@ -14,10 +14,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libwebp-dev \
     libzip-dev \
     libicu-dev \
+    libpq-dev \
     && docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp \
     # mbstring ya viene compilada de serie en php:8.3-fpm
     && docker-php-ext-install -j"$(nproc)" \
-        pdo_mysql \
+        pdo_pgsql \
         exif \
         pcntl \
         bcmath \
